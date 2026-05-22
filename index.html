@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<style>
+.heart {
+  position: absolute;
+  top: -10px;
+  color: #ff4d6d;
+  font-size: 16px;
+  animation: fall linear forwards;
+  pointer-events: none;
+  opacity: 0.9;
+  z-index: 999;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: black;
+  color: white;
+}
+
+/* STORY PAGE */
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  opacity: 0;
+  transform: scale(1.1);
+  transition: 1s ease;
+}
+
+.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 10;
+}
+
+/* TEXT */
+h1 {
+  font-size: 28px;
+  text-align: center;
+}
+
+#text {
+  max-width: 80%;
+  font-size: 18px;
+  margin-top: 10px;
+  min-height: 60px;
+  text-align: center;
+}
+
+ .typing {
+      font-size: 18px;
+      max-width: 80%;
+      text-align: center;
+      min-height: 60px;
+      white-space: pre-wrap;
+    }
+
+/* BUTTON */
+button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  background: white;
+  color: #ff3b6b;
+}
+
+/* BACKGROUND GRADIENT ANIM */
+.bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(-45deg,#ff4d6d,#ffb3c1,#ff758f,#ff8fa3);
+  background-size: 400% 400%;
+  animation: grad 8s ease infinite;
+  z-index: -1;
+}
+
+@keyframes grad {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* HEARTS */
+.heart {
+  position: absolute;
+  color: rgba(255,255,255,0.8);
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* YES NO */
+.choice {
+  display: flex;
+  gap: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="kotataksama.mp3" type="audio/mp3">
+</audio>
+
+<div class="bg"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h1>Hai Kamu</h1>
+  <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExNWlsbTVmdmtmN3U2cThhaDR0dHRjeWVjemptYnp4MnM1dXpqdDJvbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/WmtamjHZys1MohYGPT/giphy.gif" width="180" style="border-radius:20px;margin-bottom:10px;">
+  <div class="typing" id="t1"></div>
+  <button onclick="next(1)">Mulai</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <h1>Jujur ya ?</h1>
+  <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExc3podXF1NmdqNzh1ZHdqdmNnM2Z2enNvY3ZpZnQxMXhsN2E3ZjZ0aiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KztT2c4u8mYYUiMKdJ/giphy.gif" width="180" style="border-radius:20px;margin-bottom:10px;">
+  <div class="typing" id="t2"></div>
+  <button onclick="next(2)">Lanjut</button>
+</div>
+
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <h1>❤</h1>
+  <div class="typing" id="t3"></div>
+  <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDM4MGNtMzQ0Z2p0NW5tZmU3MGZkYmF2Z2tzamJsM3Vkc3F1aTA1aCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KmxmoHUGPDjfQXqGgv/giphy.gif" width="180" style="border-radius:20px;margin-bottom:10px;">
+
+  <div class="choice">
+    <button onclick="yes()">Mau </button>
+    <button onclick="no()">Nggak </button>
+  </div>
+
+  <div id="ans"></div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <h1>❤</h1>
+  <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnlzZ3VyMHV5Mnl6bDk2dGlsYTc1anVvajE5OHkwaXk4dGw5anByeSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/wSxNZ8sksBiV2NVOfq/giphy.gif" width="180" style="border-radius:20px;margin-bottom:10px;">
+   <div class="typing" id="t4"></div>
+ 
+</div>
+
+<script>
+
+const texts = {
+  1: "Aku ada pesan buat kamu di baca sampai akhir yaa.. ",
+  2: "Aku bersyukur banget bisa jadi milikmu sekarang\nDan mulai sekarang sampai seterusnya\nKamulah Yg terbaik buat aku ❤ ",
+  3: "Aku mau tanya...\nKalau aku serius, kamu mau nggak? ",
+  4: "Makasi udah hadir dihidupku \naku tau kmu punya dunia sendiri\ndan di situ bukan hanya aku\ntapi kamu mau nerima aku apa adanya\nmakasi yaa..\nStay with Me Trus Yaa❤ "
+};
+
+function typeText(id, text){
+  const el = document.getElementById("t"+id);
+  if(!el) return;
+
+  el.innerHTML = "";
+  let i = 0;
+
+  function typing(){
+    if(i < text.length){
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, 40);
+    }
+  }
+
+  typing();
+}
+
+function showPage(p){
+  document.querySelectorAll('.page').forEach(pg=>{
+    pg.classList.remove('active');
+  });
+
+  const page = document.getElementById("p"+p);
+  page.classList.add('active');
+
+  setTimeout(()=>{
+    if(texts[p]){
+      typeText(p, texts[p]);
+    }
+  }, 150);
+}
+
+window.onload = () => {
+  typeText(1, texts[1]);
+};
+
+/* MUSIC */
+function playMusic(){
+  const m = document.getElementById("music");
+  if(!m) return;
+  m.volume = 0.5;
+  m.play().catch(()=>{});
+}
+
+/* NEXT PAGE BUTTON */
+function next(page){
+  playMusic();
+  showPage(page + 1);
+}
+
+/* YES NO */
+function yes(){
+  document.getElementById("ans").innerHTML = "Yey 💖 aku seneng banget!";
+  setTimeout(()=>showPage(4), 1500);
+}
+
+function no(){
+  document.getElementById("ans").innerHTML = "Gpp... aku tetap suka kamu 😢💔";
+  setTimeout(()=>showPage(4), 1500);
+}
+
+/* HEARTS */
+function createHearts(){
+  setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 22) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=> heart.remove(), 7000);
+  }, 200);
+}
+
+createHearts();
+
+</script>
+
+</body>
+</html>
